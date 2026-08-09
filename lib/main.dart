@@ -25,8 +25,14 @@ class Song {
   final String title;
   final String artist;
   final String url;
+  final String imageUrl;
 
-  Song({required this.title, required this.artist, required this.url});
+  Song({
+    required this.title,
+    required this.artist,
+    required this.url,
+    required this.imageUrl,
+  });
 }
 
 class HomeScreen extends StatefulWidget {
@@ -41,22 +47,24 @@ class _HomeScreenState extends State<HomeScreen> {
   String? currentPlayingUrl;
   bool isPlaying = false;
 
-  // Real Online Audio Stream Links
   final List<Song> songs = [
     Song(
       title: "Chill Breeze",
       artist: "Jaan Music Beats",
       url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+      imageUrl: "https://picsum.photos/id/10/200/200",
     ),
     Song(
       title: "Night Melody",
       artist: "Jaan Music Studio",
       url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",
+      imageUrl: "https://picsum.photos/id/20/200/200",
     ),
     Song(
       title: "Sunrise Vibes",
       artist: "Jaan Music Originals",
       url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
+      imageUrl: "https://picsum.photos/id/30/200/200",
     ),
   ];
 
@@ -108,7 +116,7 @@ class _HomeScreenState extends State<HomeScreen> {
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
         child: Column(
-          crossAxisAlignment: CrossAlignment.start,
+          crossAlignment: CrossAlignment.start,
           children: [
             Container(
               width: double.infinity,
@@ -149,9 +157,30 @@ class _HomeScreenState extends State<HomeScreen> {
                 final isThisPlaying = currentPlayingUrl == song.url && isPlaying;
 
                 return ListTile(
-                  contentPadding: const EdgeInsets.symmetric(vertical: 4),
-                  title: Text(song.title, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
-                  subtitle: Text(song.artist, style: const TextStyle(color: Colors.grey)),
+                  contentPadding: const EdgeInsets.symmetric(vertical: 6),
+                  leading: ClipRRect(
+                    borderRadius: BorderRadius.circular(10),
+                    child: Image.network(
+                      song.imageUrl,
+                      width: 55,
+                      height: 55,
+                      fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) => Container(
+                        width: 55,
+                        height: 55,
+                        color: Colors.grey[800],
+                        child: const Icon(Icons.music_note, color: Colors.white),
+                      ),
+                    ),
+                  ),
+                  title: Text(
+                    song.title,
+                    style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+                  ),
+                  subtitle: Text(
+                    song.artist,
+                    style: const TextStyle(color: Colors.grey),
+                  ),
                   trailing: IconButton(
                     icon: Icon(
                       isThisPlaying ? Icons.pause_circle_filled : Icons.play_circle_fill,
