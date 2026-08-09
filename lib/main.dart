@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:just_audio/just_audio.dart';
+import 'package:audioplayers/audioplayers.dart';
 
 void main() {
   runApp(const JaanMusicApp());
@@ -69,6 +69,18 @@ class _HomeScreenState extends State<HomeScreen> {
   ];
 
   @override
+  void initState() {
+    super.initState();
+    _audioPlayer.onPlayerStateChanged.listen((state) {
+      if (mounted) {
+        setState(() {
+          isPlaying = state == PlayerState.playing;
+        });
+      }
+    });
+  }
+
+  @override
   void dispose() {
     _audioPlayer.dispose();
     super.dispose();
@@ -78,15 +90,11 @@ class _HomeScreenState extends State<HomeScreen> {
     try {
       if (currentPlayingUrl == song.url && isPlaying) {
         await _audioPlayer.pause();
-        setState(() {
-          isPlaying = false;
-        });
       } else {
-        await _audioPlayer.setUrl(song.url);
-        _audioPlayer.play();
+        await _audioPlayer.stop();
+        await _audioPlayer.play(UrlSource(song.url));
         setState(() {
           currentPlayingUrl = song.url;
-          isPlaying = true;
         });
       }
     } catch (e) {
