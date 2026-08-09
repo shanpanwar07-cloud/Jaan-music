@@ -25,16 +25,28 @@ jobs:
         with:
           channel: stable
 
-      - name: Generate Android folder
+      - name: Generate Android folder and fix MinSDK
         run: |
           flutter create --platforms=android .
-          sed -i 's/minSdkVersion.*/minSdkVersion 21/' android/app/build.gradle || true
+          python3 -c "
+          import os, re
+          for root, dirs, files in os.walk('android'):
+              for f in files:
+                  if 'build.gradle' in f:
+                      path = os.path.join(root, f)
+                      with open(path, 'r') as file:
+                          content = file.read()
+                      content = re.sub(r'minSdk\s*=\s*flutter\.minSdkVersion', 'minSdk = 21', content)
+                      content = re.sub(r'minSdkVersion\s+flutter\.minSdkVersion', 'minSdkVersion 21', content)
+                      with open(path, 'w') as file:
+                          file.write(content)
+          "
 
       - name: Install dependencies
         run: flutter pub get
 
       - name: Build APK
-        run: flutter build apk -t lib/main.dart --release
+        run: flutter build apk --release --no-tree-shake-icons
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
