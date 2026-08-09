@@ -245,7 +245,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   Expanded(
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment:crossAxisAlignment.start,
+                    crossAxisAlignment:CrossAxisAlignment.start,
                       children: [
                         Text(
                           currentSong!.title,
