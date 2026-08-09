@@ -25,31 +25,19 @@ jobs:
         with:
           channel: stable
 
-      - name: Generate Android folder and fix MinSDK
+      - name: Clean and Recreate Android Platform
         run: |
+          rm -rf android
           flutter create --platforms=android .
-          python3 -c "
-          import os, re
-          for root, dirs, files in os.walk('android'):
-              for f in files:
-                  if 'build.gradle' in f:
-                      path = os.path.join(root, f)
-                      with open(path, 'r') as file:
-                          content = file.read()
-                      content = re.sub(r'minSdk\s*=\s*flutter\.minSdkVersion', 'minSdk = 21', content)
-                      content = re.sub(r'minSdkVersion\s+flutter\.minSdkVersion', 'minSdkVersion 21', content)
-                      with open(path, 'w') as file:
-                          file.write(content)
-          "
 
-      - name: Install dependencies
+      - name: Get Dependencies
         run: flutter pub get
 
-      - name: Build APK
-        run: flutter build apk --release --no-tree-shake-icons
+      - name: Build Debug APK
+        run: flutter build apk --debug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: jaan-music-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          path: build/app/outputs/flutter-apk/*.apk
