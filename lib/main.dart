@@ -195,7 +195,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16.0),
       child: Column(
-        crossAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
             width: double.infinity,
@@ -207,7 +207,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
               borderRadius: BorderRadius.circular(16),
             ),
             child: const Column(
-              crossAlignment: CrossAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   'Feel the Music',
@@ -285,7 +285,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
     return Padding(
       padding: const EdgeInsets.all(16.0),
       child: Column(
-        crossAlignment: CrossAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           TextField(
             decoration: InputDecoration(
@@ -313,12 +313,12 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
               itemCount: categories.length,
               itemBuilder: (context, index) {
                 return Container(
+                  alignment: Alignment.center,
                   decoration: BoxDecoration(
                     color: Colors.pinkAccent.withOpacity(0.2),
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(color: Colors.pinkAccent.withOpacity(0.4)),
                   ),
-                  center: Alignment.center,
                   child: Text(
                     categories[index],
                     style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
@@ -426,7 +426,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
           style: TextStyle(color: isDanger ? Colors.redAccent : Colors.white, fontWeight: FontWeight.w500),
         ),
         trailing: const Icon(Icons.arrow_forward_ios, size: 16, color: Colors.grey),
-        onPressed: () {},
+        onTap: () {},
       ),
     );
   }
