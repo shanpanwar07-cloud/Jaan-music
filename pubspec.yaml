@@ -1,5 +1,5 @@
 name: jaan_music
-description: "Jaan Music Streaming App"
+description: "Jaan Music App with Cloud Database"
 publish_to: 'none'
 
 version: 1.0.0+1
@@ -10,8 +10,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  cupertino_icons: ^1.0.6
-  audioplayers: ^6.0.0
+  cupertino_icons: ^1.0.8
+  http: ^1.2.1
 
 dev_dependencies:
   flutter_test:
